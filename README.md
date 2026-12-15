@@ -1,23 +1,23 @@
 # Canvas
 
-Canvas は、写真と短いメモを album として共有する Web アプリケーションです。
+Canvas is a web application for sharing photos and short notes as albums.
 
-## 構成
+## Project Structure
 
-- `client`: Next.js / React のフロントエンド
+- `client`: Next.js / React frontend
 - `server`: Rust workspace
-- `server/fetch-albums`: album 内容を返す AWS Lambda
-- `docs`: システム設計書と機能仕様書
+- `server/canvas-prod-fetch-albums`: AWS Lambda that returns album contents
+- `docs`: System design and feature specifications
 
 <br>
 <div align="center">
-<img alt="system_architecture" src="/docs/img/architecture.svg">
+<img alt="System architecture" src="/docs/img/architecture.svg">
 </div>
 <br>
 
-## 開発環境
+## Development
 
-フロントエンド:
+Frontend:
 
 ```bash
 cd client
@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-バックエンド:
+Backend:
 
 ```bash
 cd server
@@ -33,9 +33,9 @@ cargo check
 cargo test
 ```
 
-DB 接続を含むローカル Lambda の実行には、[server/fetch-albums/README.md](server/fetch-albums/README.md) の環境変数と Cargo Lambda の設定が必要です。
+To run the Lambda locally with a database connection, configure the environment variables and Cargo Lambda as described in the [fetch-albums README](server/canvas-prod-fetch-albums/README.md).
 
-## 品質確認
+## Quality Checks
 
 ```bash
 cd client && npm run lint && npm run build
@@ -44,11 +44,10 @@ cargo clippy --locked --all-targets --all-features -- -D warnings
 cargo test --locked --all-targets --all-features
 ```
 
-GitHub Actions では Rust の format、clippy、check、test、cargo audit を実行し、`main` への push 時に Lambda をビルド・デプロイします。
+GitHub Actions runs Rust formatting, Clippy, checks, tests, and `cargo audit`. When changes are pushed to `main`, it builds and deploys the Lambda.
 
-## ドキュメント
+## Documentation
 
-- [設計書](docs/design.md)
-- [仕様書](docs/specification.md)
-- [フロントエンド README](client/README.md)
-- [バックエンド README](server/fetch-albums/README.md)
+- [System design](docs/design.md)
+- [Feature specifications](docs/specification.md)
+- [Backend README](server/canvas-prod-fetch-albums/README.md)
