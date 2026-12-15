@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
-import importPlugin from "eslint-plugin-import";
+import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
+import { importX } from "eslint-plugin-import-x";
 import tailwindcss from "eslint-plugin-tailwindcss";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -15,20 +16,17 @@ const eslintConfig = defineConfig([
 
   {
     plugins: {
-      import: importPlugin,
-      tailwindcss: tailwindcss,
+      "import-x": importX,
+      tailwindcss,
     },
     settings: {
       tailwindcss: {
         cssConfigPath: path.join(__dirname, "src/app/globals.css"),
       },
-      "import/resolver": {
-        typescript: true,
-        node: true,
-      },
+      "import-x/resolver-next": [createTypeScriptImportResolver()],
     },
     rules: {
-      "import/order": [
+      "import-x/order": [
         "warn",
         {
           groups: [
