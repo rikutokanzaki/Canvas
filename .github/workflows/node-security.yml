@@ -32,7 +32,7 @@ jobs:
             client
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: "client/.node-version"
           cache: npm
