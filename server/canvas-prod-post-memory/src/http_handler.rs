@@ -21,7 +21,7 @@ async fn generate_rds_iam_token(
     port: u16,
     db_username: &str,
 ) -> Result<String, Error> {
-    let config = aws_config::load_defaults(BehaviorVersion::v2026_12_14()).await;
+    let config = aws_config::load_defaults(BehaviorVersion::latest()).await;
     let credentials = config
         .credentials_provider()
         .expect("no credentials provider found")
